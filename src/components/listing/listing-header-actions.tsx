@@ -4,16 +4,16 @@ import { Heart, Share2 } from "lucide-react";
 import { useEffect, useState } from "react";
 
 type ListingHeaderActionsProps = {
-    listingId: number;
+    listingId: string;
     listingTitle: string;
 };
 
 const favoritesKey = "booking-portal-favorites";
 
-function readFavorites(): number[] {
+function readFavorites(): string[] {
     try {
         const stored = localStorage.getItem(favoritesKey);
-        return stored ? (JSON.parse(stored) as number[]) : [];
+        return stored ? (JSON.parse(stored) as string[]) : [];
     } catch {
         return [];
     }

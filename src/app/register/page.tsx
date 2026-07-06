@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { BadgeCheck, HeartHandshake, House } from "lucide-react";
 import RegisterForm from "@/components/register-form";
-import { registerUser } from "../action";
 
 export default function RegisterPage() {
 
@@ -38,7 +37,7 @@ export default function RegisterPage() {
                     <h2 className="text-2xl font-semibold text-ink-900">Create account</h2>
                     <p className="mt-1 text-sm text-ink-600">Join StayScape to host homes or reserve stays.</p>
 
-                    <RegisterForm action={registerUser}/>
+                    <RegisterForm />
 
                     <p className="mt-5 text-sm text-ink-600">
                         Already registered?{" "}

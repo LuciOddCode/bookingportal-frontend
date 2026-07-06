@@ -4,7 +4,7 @@ import { Masonry } from "antd";
 import Link from "next/link";
 
 export type Hotel = {
-    id: number;
+    id: string;
     title: string;
     category: string;
     price: number;
@@ -31,7 +31,7 @@ type HotelCardsProps = {
 };
 
 
-const buildListingHref = (listingId: number) => `/listings/${listingId}`;
+const buildListingHref = (listingId: string) => `/listings/${listingId}`;
 
 export default function HotelCards({ hotelList }: HotelCardsProps) {
     return (

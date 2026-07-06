@@ -2,7 +2,7 @@ import { MapPin, Star } from "lucide-react";
 import { ListingHeaderActions } from "./listing-header-actions";
 
 type ListingHeaderInfoProps = {
-    listingId: number;
+    listingId: string;
     category: string;
     title: string;
     locationValue: string;

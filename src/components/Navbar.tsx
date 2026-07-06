@@ -1,12 +1,28 @@
+import { cookies } from "next/headers";
 import { House } from "lucide-react";
 import Link from "next/link";
 import { AuthButtons } from "./Auth-buttons";
+import apiClient from "@/lib/apiClient";
 
 export async function Navbar() {
+    const cookieStore = await cookies();
+    const token = cookieStore.get("accessToken")?.value;
+    let user = null;
 
-    // const hasHostedListings = 
-
-    // const hostCtaLabel = hasHostedListings ? "Manage hosting" : "Start hosting";
+    if (token) {
+        try {
+            const response = await apiClient.get('/api/auth/me', {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            });
+            if (response.data.success) {
+                user = response.data.data;
+            }
+        } catch (error) {
+            console.error("Error fetching user profile in Navbar:", error);
+        }
+    }
 
     return (
         <header className="sticky top-0 z-40 border-b border-ink-200/80 bg-surface/95 backdrop-blur">
@@ -17,14 +33,13 @@ export async function Navbar() {
                 </Link>
 
                 <div className="flex items-center gap-2">
-
                     <Link href="/host" className="hidden rounded-full px-3 py-2 text-sm font-semibold text-ink-700 hover:bg-ink-100 md:inline-block">
                         Start hosting
                     </Link>
 
-                    <AuthButtons />
+                    <AuthButtons user={user} />
                 </div>
             </nav>
         </header>
-    )
+    );
 }

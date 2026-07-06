@@ -33,8 +33,8 @@ export default async function HomePage({ searchParams }: HomePageProps) {
   let error: string | null = null;
 
   try {
-    const response = await apiClient.get<Hotel[]>('/products');
-    hotels = response.data;
+    const response = await apiClient.get<any>('/api/public/properties');
+    hotels = response.data.data || [];
   } catch (err: any) {
     error = 'Failed to load hotels on the server.';
   }
